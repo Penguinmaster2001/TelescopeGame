@@ -1,0 +1,154 @@
+[gd_scene load_steps=22 format=3 uid="uid://d3uqt60jen1m6"]
+
+[ext_resource type="ArrayMesh" uid="uid://mpq04ujljnd3" path="res://Level.obj" id="1_dwbse"]
+[ext_resource type="PackedScene" uid="uid://dntwd4808aapf" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://d2wulhwncl60u" path="res://qwantani_moon_noon_puresky_2k.hdr" id="2_036b0"]
+[ext_resource type="ArrayMesh" uid="uid://cvt0kt6s360ht" path="res://telescope.obj" id="2_gbfbk"]
+[ext_resource type="Script" uid="uid://dhbt83xpyaahj" path="res://ComputerManager.cs" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://tc4hn40onri2" path="res://computer.tscn" id="3_aqk2v"]
+[ext_resource type="ArrayMesh" uid="uid://ddkp4lxbonowm" path="res://telescopeBase.obj" id="3_ioo17"]
+[ext_resource type="PackedScene" uid="uid://bkpnqj6rj58mr" path="res://ui.tscn" id="4_aqk2v"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gbfbk"]
+height = 4.102051
+radius = 0.5551758
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ioo17"]
+size = Vector3(1, 2.182129, 1.8653564)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wse8f"]
+height = 2.0205078
+radius = 2.1992188
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_dwbse"]
+data = PackedVector3Array(-0.9756, 2, -16.904, -0.9756, 0, -16.904, -0.0001, 2, -17, -0.0001, 2, -17, -0.9756, 0, -16.904, -0.0001, 0, -17, -0.9756, 2, -16.904, -1.9136, 0, -16.6194, -0.9756, 0, -16.904, -1.9136, 2, -16.6194, -1.9136, 0, -16.6194, -0.9756, 2, -16.904, -1.9136, 2, -16.6194, -2.7779999, 0, -16.1574, -1.9136, 0, -16.6194, -2.7779999, 2, -16.1574, -2.7779999, 0, -16.1574, -1.9136, 2, -16.6194, -2.7779999, 2, -16.1574, -3.5356, 0, -15.5356, -2.7779999, 0, -16.1574, -3.5356, 2, -15.5356, -3.5356, 0, -15.5356, -2.7779999, 2, -16.1574, -3.5356, 2, -15.5356, -4.1574, 0, -14.778, -3.5356, 0, -15.5356, -4.1574, 2, -14.778, -4.1574, 0, -14.778, -3.5356, 2, -15.5356, -4.1574, 2, -14.778, -4.6194, 0, -13.9136, -4.1574, 0, -14.778, -4.6194, 2, -13.9136, -4.6194, 0, -13.9136, -4.1574, 2, -14.778, -4.6194, 2, -13.9136, -4.904, 0, -12.975599, -4.6194, 0, -13.9136, -4.904, 2, -12.975599, -4.904, 0, -12.975599, -4.6194, 2, -13.9136, -4.904, 2, -12.975599, -5, 0, -12.0001, -4.904, 0, -12.975599, -5, 2, -12.0001, -5, 0, -12.0001, -4.904, 2, -12.975599, -5, 2, -12.0001, -4.904, 0, -11.0246, -5, 0, -12.0001, -4.904, 2, -11.0246, -4.904, 0, -11.0246, -5, 2, -12.0001, -4.904, 2, -11.0246, -4.6194, 0, -10.086599, -4.904, 0, -11.0246, -4.6194, 2, -10.086599, -4.6194, 0, -10.086599, -4.904, 2, -11.0246, -4.6194, 2, -10.086599, -4.1574, 0, -9.222199, -4.6194, 0, -10.086599, -4.1574, 2, -9.222199, -4.1574, 0, -9.222199, -4.6194, 2, -10.086599, -4.1574, 2, -9.222199, -3.5356, 0, -8.4646, -4.1574, 0, -9.222199, -3.5356, 2, -8.4646, -3.5356, 0, -8.4646, -4.1574, 2, -9.222199, -3.5356, 2, -8.4646, -2.7779999, 0, -7.8427997, -3.5356, 0, -8.4646, -2.7779999, 2, -7.8427997, -2.7779999, 0, -7.8427997, -3.5356, 2, -8.4646, -2.7779999, 2, -7.8427997, -1.9136, 0, -7.3806996, -2.7779999, 0, -7.8427997, -1.9136, 2, -7.3806996, -1.9136, 0, -7.3806996, -2.7779999, 2, -7.8427997, -1.9136, 2, -7.3806996, -0.9756, 0, -7.0961, -1.9136, 0, -7.3806996, -0.9756, 2, -7.0961, -0.9756, 0, -7.0961, -1.9136, 2, -7.3806996, -0.9756, 2, -7.0961, -0.0001, 0, -7, -0.9756, 0, -7.0961, -0.0001, 2, -7.0002, -0.0001, 0, -7, -0.9756, 2, -7.0961, -0.0001, 2, -7.0002, 0.9754, 0, -7.0961, -0.0001, 0, -7, 0.9754, 2, -7.0961, 0.9754, 0, -7.0961, -0.0001, 2, -7.0002, 0.9754, 2, -7.0961, 1.9133999, 0, -7.3806996, 0.9754, 0, -7.0961, 1.9133999, 2, -7.3806996, 1.9133999, 0, -7.3806996, 0.9754, 2, -7.0961, 1.9133999, 2, -7.3806996, 2.7777998, 0, -7.8427997, 1.9133999, 0, -7.3806996, 2.7777998, 2, -7.8427997, 2.7777998, 0, -7.8427997, 1.9133999, 2, -7.3806996, 2.7777998, 2, -7.8427997, 3.5354, 0, -8.4646, 2.7777998, 0, -7.8427997, 3.5354, 2, -8.4646, 3.5354, 0, -8.4646, 2.7777998, 2, -7.8427997, 3.5354, 2, -8.4646, 4.1572, 0, -9.222199, 3.5354, 0, -8.4646, 4.1572, 2, -9.222199, 4.1572, 0, -9.222199, 3.5354, 2, -8.4646, 4.1572, 2, -9.222199, 4.6193, 0, -10.086599, 4.1572, 0, -9.222199, 4.6193, 2, -10.086599, 4.6193, 0, -10.086599, 4.1572, 2, -9.222199, 4.6193, 2, -10.086599, 4.9038997, 0, -11.0246, 4.6193, 0, -10.086599, 4.9038997, 2, -11.028399, 4.9038997, 0, -11.0246, 4.6193, 2, -10.086599, 4.9038997, 2, -11.028399, 5, 0, -12.0001, 4.9038997, 0, -11.0246, 5, 2, -12.0001, 5, 0, -12.0001, 4.9038997, 2, -11.028399, 5, 2, -12.0001, 4.9038997, 0, -12.975599, 5, 0, -12.0001, 4.9038997, 2, -12.9768, 4.9038997, 0, -12.975599, 5, 2, -12.0001, 4.9038997, 2, -12.9768, 4.6193, 0, -13.9136, 4.9038997, 0, -12.975599, 4.6193, 2, -13.9136, 4.6193, 0, -13.9136, 4.9038997, 2, -12.9768, 4.6193, 2, -13.9136, 4.1572, 0, -14.778, 4.6193, 0, -13.9136, 4.1572, 2, -14.778, 4.1572, 0, -14.778, 4.6193, 2, -13.9136, 4.1572, 2, -14.778, 3.5354, 0, -15.5356, 4.1572, 0, -14.778, 3.5354, 2, -15.5356, 3.5354, 0, -15.5356, 4.1572, 2, -14.778, 3.5354, 2, -15.5356, 2.7777998, 0, -16.1574, 3.5354, 0, -15.5356, 2.7777998, 2, -16.1574, 2.7777998, 0, -16.1574, 3.5354, 2, -15.5356, 2.7777998, 2, -16.1574, 1.9133999, 0, -16.6194, 2.7777998, 0, -16.1574, 1.9133999, 2, -16.6194, 1.9133999, 0, -16.6194, 2.7777998, 2, -16.1574, 1.9133999, 2, -16.6194, 0.9754, 0, -16.904, 1.9133999, 0, -16.6194, 0.9754, 2, -16.904, 0.9754, 0, -16.904, 1.9133999, 2, -16.6194)
+backface_collision = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gv5m4"]
+
+[sub_resource type="Gradient" id="Gradient_f3sb7"]
+colors = PackedColorArray(0.35539, 0.472481, 0.182538, 1, 0.236647, 0.44, 0.1804, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fj7yv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tlwt5"]
+noise = SubResource("FastNoiseLite_fj7yv")
+color_ramp = SubResource("Gradient_f3sb7")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_texture = SubResource("NoiseTexture2D_tlwt5")
+albedo_texture_force_srgb = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_036b0"]
+size = Vector2(100, 100)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_dwbse"]
+panorama = ExtResource("2_036b0")
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("PanoramaSkyMaterial_dwbse")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+background_energy_multiplier = 0.61
+sky = SubResource("Sky_fj7yv")
+ambient_light_sky_contribution = 0.19
+tonemap_mode = 3
+glow_enabled = true
+fog_light_color = Color(0.35055155, 0.38121036, 0.3859321, 1)
+fog_aerial_perspective = 0.712
+fog_sky_affect = 0.32
+
+[node name="World" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Ground"]
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -8.951231, 3.5391316, 10.371616)
+shape = SubResource("CylinderShape3D_gbfbk")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.304113, 2.852894, 11.100179)
+shape = SubResource("BoxShape3D_ioo17")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.221508, 1.0561308, 11.495054)
+shape = SubResource("CylinderShape3D_wse8f")
+
+[node name="ObservatoryCollison" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.26687, 9.536743e-07, 23.889997)
+shape = SubResource("ConcavePolygonShape3D_dwbse")
+
+[node name="Observatory" type="MeshInstance3D" parent="Ground/ObservatoryCollison"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+visible = false
+mesh = ExtResource("1_dwbse")
+skeleton = NodePath("../../..")
+
+[node name="Telescope" type="MeshInstance3D" parent="Ground/ObservatoryCollison"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+mesh = ExtResource("2_gbfbk")
+skeleton = NodePath("../../..")
+
+[node name="TelescopeBase" type="MeshInstance3D" parent="Ground/ObservatoryCollison"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+mesh = ExtResource("3_ioo17")
+skeleton = NodePath("../Observatory")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape3D_gv5m4")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+material_override = SubResource("StandardMaterial3D_aqk2v")
+mesh = SubResource("PlaneMesh_036b0")
+
+[node name="Player" parent="." instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0656443, 1, 4.296614)
+
+[node name="CharacterBody3D" parent="Player" index="0"]
+WalkSpeed = 3.0
+RunSpeed = 10.0
+Acceleration = 5.0
+Deceleration = 15.0
+_mouseSensitivity = 800.0
+
+[node name="SpotLight3D" parent="Player/CharacterBody3D/Camera3D" index="1"]
+light_color = Color(1, 0.96033335, 0.86, 1)
+light_energy = 3.0
+light_size = 0.038
+shadow_reverse_cull_face = true
+spot_range = 20.0
+spot_angle = 20.0
+spot_angle_attenuation = 0.6372793
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9525659, -0.10526486, -0.2855477, 0.30433235, 0.32948098, 0.8937697, 0, -0.93827593, 0.34588784, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_blend_splits = true
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tlwt5")
+
+[node name="ComputerManager" type="Node3D" parent="."]
+script = ExtResource("2_tlwt5")
+
+[node name="Computer" parent="ComputerManager" instance=ExtResource("3_aqk2v")]
+transform = Transform3D(0.9842759, 0, -0.1766381, 0, 1, 0, 0.1766381, 0, 0.9842759, -13.546596, 0, 11.19297)
+InfoText = "computadora"
+
+[node name="Computer2" parent="ComputerManager" instance=ExtResource("3_aqk2v")]
+transform = Transform3D(-0.79681474, 0, 0.6042236, 0, 1, 0, -0.6042236, 0, -0.79681474, -6.0865, 0, 14.6629)
+InfoText = "John"
+
+[node name="Computer3" parent="ComputerManager" instance=ExtResource("3_aqk2v")]
+transform = Transform3D(0.21016459, 0, 0.977666, 0, 1, 0, -0.977666, 0, 0.21016459, -10.075879, 0, 16.084114)
+InfoText = "Computer"
+
+[node name="Ui" parent="." instance=ExtResource("4_aqk2v")]
+
+[editable path="Player"]

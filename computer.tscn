@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://tc4hn40onri2"]
+
+[ext_resource type="Script" uid="uid://cw5rbmf2q6ka0" path="res://Computer.cs" id="1_18hgq"]
+[ext_resource type="ArrayMesh" uid="uid://blv4y03e6gr02" path="res://computer.obj" id="1_gxl5a"]
+[ext_resource type="Script" uid="uid://cp78s1to75l6c" path="res://ComputerSelectable.cs" id="3_gcbbq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18hgq"]
+size = Vector3(0.921875, 0.6794281, 1.1865234)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gcbbq"]
+size = Vector3(0.36328125, 0.35980225, 0.34277344)
+
+[node name="Computer" type="Node3D" node_paths=PackedStringArray("_computerCollision")]
+script = ExtResource("1_18hgq")
+_computerCollision = NodePath("Selectable")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Computer" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+mesh = ExtResource("1_gxl5a")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007324219, 0.3505783, 0)
+shape = SubResource("BoxShape3D_18hgq")
+
+[node name="Selectable" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_gcbbq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Selectable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024215937, 0.870142, 0)
+shape = SubResource("BoxShape3D_gcbbq")
+
+[node name="SpotLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(-4.2335266e-08, -0.24894345, -0.968518, -1.0881664e-08, 0.968518, -0.24894345, 1, 0, -4.371139e-08, 0.16136241, 0.88709086, 0)
+light_color = Color(0.24164997, 0.54, 0.08099999, 1)
+light_energy = 0.234
+light_size = 0.148
+shadow_enabled = true
+distance_fade_begin = 0.5
+distance_fade_shadow = 1.0
+distance_fade_length = 1.0
+omni_range = 0.7427899
+omni_attenuation = 1.428
